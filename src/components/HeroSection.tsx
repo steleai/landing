@@ -11,9 +11,16 @@ const LABEL_Y = ['77.018%', '60.550%', '44.081%', '27.613%'];
 
 const HeroSection = () => {
   const { t } = useLanguage();
-  // reduced motion: the final state at once, no intro, a still shader frame
-  const [anim] = useState(() => !reducedMotion());
-  const [done, setDone] = useState(!anim);
+  // reduced motion: the final state at once, no intro, a still shader frame. The built page cannot know the
+  // visitor's setting, so it starts with the intro and switches to the final state right after it is live.
+  const [anim, setAnim] = useState(true);
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    if (!reducedMotion()) return;
+    setAnim(false);
+    setDone(true);
+  }, []);
 
   const root = useRef<HTMLElement>(null);
   const fx1 = useRef<HTMLDivElement>(null);
@@ -30,7 +37,7 @@ const HeroSection = () => {
 
   /* intro: blocks land one by one with their labels, then the ridge highlight, then still (about 3.5 s) */
   useEffect(() => {
-    if (!anim || !root.current || !stele.current || !refl.current) return;
+    if (!anim || reducedMotion() || !root.current || !stele.current || !refl.current) return;
     const r = root.current;
     const T0 = 200, STEP = 680, DUR = 600, HI = 2850;
     const running: Animation[] = [];

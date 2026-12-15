@@ -73,6 +73,13 @@ Build di produzione:
 npm run build
 ```
 
+La build genera ogni pagina pubblica come HTML completo (`scripts/prerender.mjs`, a partire da
+`src/entry-server.tsx`): motori di ricerca e assistenti AI che non eseguono JavaScript leggono testo e link, e il
+browser riprende lo stesso markup. Lo script dà a ogni pagina titolo, descrizione, canonical e tag social, mette i
+dati strutturati dell'azienda nella home, scrive `sitemap.xml` (indicata in `robots.txt`) e `404.html`. Una nuova
+pagina pubblica va aggiunta sia alle rotte di `src/App.tsx` sia a `PAGES` nello script. Le pagine sono generate in
+italiano; la lingua salvata o del browser si applica appena la pagina è caricata.
+
 Preview build locale:
 
 ```bash

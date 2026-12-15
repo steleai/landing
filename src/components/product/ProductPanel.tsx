@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useState, type CSSProperties } from 'react';
 import { animate } from 'motion';
 import {
   ArrowRight,
@@ -21,10 +21,14 @@ import {
  * Nothing here is invented. The product's interface is in Italian, so these strings are not translated.
  */
 
+// The built pages are rendered without a browser (scripts/prerender.mjs), where a layout effect cannot run; there
+// the finished picture (p = 1) is what is rendered, and the browser starts the motion as before.
+const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 /** A 0..1 progress that runs once each time the view becomes active; it is 1 (the finished picture) when motion is off. */
 const useProgress = (active: boolean, enabled: boolean, seconds: number) => {
   const [p, setP] = useState(1);
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
     if (!active || !enabled) {
       if (!enabled) setP(1);
       return;

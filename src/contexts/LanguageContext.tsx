@@ -287,9 +287,19 @@ const getInitialLanguage = (): Language => {
 };
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguage] = useState<Language>(() => getInitialLanguage());
+  // The built pages are rendered in Italian (scripts/prerender.mjs), so the first render matches them in every
+  // browser; the saved or browser language is applied right after, once the page is live.
+  const [language, setLanguage] = useState<Language>('it');
+  const [resolved, setResolved] = useState(false);
 
   useEffect(() => {
+    setLanguage(getInitialLanguage());
+    setResolved(true);
+  }, []);
+
+  useEffect(() => {
+    // before the saved choice is read, writing would overwrite it with the default
+    if (!resolved) return;
     try {
       localStorage.setItem('language', language);
     } catch {
@@ -297,7 +307,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     }
     // the lang attribute follows the language switch
     document.documentElement.lang = language;
-  }, [language]);
+  }, [language, resolved]);
 
   const t = (key: TranslationKey): string => {
     return translations[language][key] || translations.en[key];
