@@ -5,12 +5,13 @@
   "homepage": "https://Steleai.eu",
   "type": "module",
   "scripts": {
-    "predeploy": "npm run build",
+    "predeploy": "npm run build && npm run test:e2e",
     "deploy": "gh-pages -d dist",
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "build:dev": "vite build --mode development && vite build --mode development --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
+    "test:e2e": "playwright test",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -68,6 +69,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.9.0",
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/typography": "^0.5.4",
     "@types/node": "^22.5.5",
     "@types/react": "^18.3.3",
