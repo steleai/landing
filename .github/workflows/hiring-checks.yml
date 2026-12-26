@@ -19,6 +19,7 @@ jobs:
             server/package-lock.json
       - run: npm ci
       - run: npm run build
+      - run: npm run test:e2e
       # Existing tsconfig uses ignoreDeprecations=6.0 with TypeScript 5.x.
       - run: npx tsc --noEmit -p tsconfig.app.json --ignoreDeprecations 5.0
       - run: npm ci

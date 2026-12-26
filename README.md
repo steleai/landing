@@ -98,8 +98,15 @@ npm run deploy
 
 Flusso:
 
-1. `predeploy` esegue `npm run build`
+1. `predeploy` esegue `npm run build` e `npm run test:e2e`: se un form non può inviare, il sito non viene pubblicato
 2. `deploy` pubblica `dist` sul branch `gh-pages`
+
+L'indirizzo dell'API dei form (`VITE_HIRING_API_URL`) è in `.env.production`: è pubblico, finisce nel JavaScript del
+sito. Se manca, la build di produzione si ferma, perché i form candidature e contatti non potrebbero inviare nulla.
+
+`npm run test:e2e` prova i due form in Chrome sulla build in `dist` (serve Chrome installato). Dopo la pubblicazione,
+con la variabile d'ambiente `E2E_LIVE=1`, li prova sul sito online. Gli invii sono sempre simulati: non arrivano
+candidature né email di prova.
 
 ## Contatti e social
 
