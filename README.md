@@ -101,6 +101,9 @@ Flusso:
 1. `predeploy` esegue `npm run build`
 2. `deploy` pubblica `dist` sul branch `gh-pages`
 
+L'indirizzo dell'API dei form (`VITE_HIRING_API_URL`) è in `.env.production`: è pubblico, finisce nel JavaScript del
+sito. Se manca, la build di produzione si ferma, perché i form candidature e contatti non potrebbero inviare nulla.
+
 ## Contatti e social
 
 - Form contatti in `src/components/ContactSection.tsx`: invia a `POST /v1/contact` dell'API (`VITE_HIRING_API_URL`), che inoltra via Resend a info@stele.it.com
